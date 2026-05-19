@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDSS Agent 工作流</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .mermaid {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-card li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .info-card li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 CDSS Agent 工作流</h1>
+            <p>智能临床决策支持系统 - Agent推理引擎工作流程</p>
+        </div>
+        
+        <div class="content">
+            <!-- 总体工作流程 -->
+            <div class="section">
+                <h2 class="section-title">📊 总体工作流程</h2>
+                <div class="mermaid">
+graph TB
+    Start([用户请求]) --> Input[接收输入]
+    Input --> Parse[解析查询]
+    Parse --> Strategy{选择推理策略}
+    
+    Strategy -->|直接推理| Direct[直接推理]
+    Strategy -->|思维链| CoT[思维链推理]
+    Strategy -->|思维树| ToT[思维树推理]
+    
+    Direct --> Enhance{知识增强?}
+    CoT --> Enhance
+    ToT --> Enhance
+    
+    Enhance -->|是| KG[查询知识图谱]
+    Enhance -->|是| Evidence[查询循证医学库]
+    Enhance -->|否| LLM
+    
+    KG --> LLM[调用LLM推理]
+    Evidence --> LLM
+    
+    LLM --> Parse2[解析响应]
+    Parse2 --> Validate[结果验证]
+    Validate --> Output[生成输出]
+    Output --> End([返回结果])
+    
+    style Start fill:#e1f5e1
+    style End fill:#e1f5e1
+    style LLM fill:#ffe1e1
+    style KG fill:#e1e5ff
+    style Evidence fill:#e1e5ff
+                </div>
+            </div>
+            
+            <!-- 推理策略详解 -->
+            <div class="section">
+                <h2 class="section-title">🧠 推理策略详解</h2>
+                
+                <h3 style="color: #667eea; margin: 20px 0 10px 0;">1. 直接推理 (Direct Reasoning)</h3>
+                <div class="mermaid">
+graph LR
+    A[用户查询] --> B[构建提示词]
+    B --> C[调用LLM]
+    C --> D[解析响应]
+    D --> E[返回结果]
+    
+    style A fill:#e1f5e1
+    style C fill:#ffe1e1
+    style E fill:#e1f5e1
+                </div>
+                
+                <h3 style="color: #667eea; margin: 20px 0 10px 0;">2. 思维链推理 (Chain of Thought)</h3>
+                <div class="mermaid">
+graph TB
+    A[用户查询] --> B[步骤1: 理解问题]
+    B --> C[步骤2: 分析已知信息]
+    C --> D[步骤3: 逐步推理]
+    D --> E[步骤4: 得出结论]
+    E --> F[输出推理过程]
+    
+    style A fill:#e1f5e1
+    style F fill:#e1f5e1
+    style D fill:#fff4e1
+                </div>
+                
+                <h3 style="color: #667eea; margin: 20px 0 10px 0;">3. 思维树推理 (Tree of Thought)</h3>
+                <div class="mermaid">
+graph TB
+    Root[初始问题] --> Candidate1[候选路径1]
+    Root --> Candidate2[候选路径2]
+    Root --> Candidate3[候选路径3]
+    
+    Candidate1 --> Eval1[评估得分]
+    Candidate2 --> Eval2[评估得分]
+    Candidate3 --> Eval3[评估得分]
+    
+    Eval1 --> Select[选择最佳路径]
+    Eval2 --> Select
+    Eval3 --> Select
+    
+    Select --> Iterate{继续迭代?}
+    Iterate -->|是| Expand[扩展新候选]
+    Iterate -->|否| Synthesize[整合结果]
+    
+    Expand --> Eval1
+    Synthesize --> Output[最终答案]
+    
+    style Root fill:#e1f5e1
+    style Output fill:#e1f5e1
+    style Select fill:#ffe1e1
+                </div>
+            </div>
+            
+            <!-- 知识增强模块 -->
+            <div class="section">
+                <h2 class="section-title">📚 知识增强模块</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>医学知识图谱</h3>
+                        <ul>
+                            <li>疾病-症状关联</li>
+                            <li>药物-疾病关系</li>
+                            <li>检查-诊断映射</li>
+                            <li>治疗方案推荐</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>循证医学知识库</h3>
+                        <ul>
+                            <li>临床指南</li>
+                            <li>研究文献</li>
+                            <li>诊疗规范</li>
+                            <li>专家共识</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>LLM接口</h3>
+                        <ul>
+                            <li>大语言模型调用</li>
+                            <li>提示词工程</li>
+                            <li>响应解析</li>
+                            <li>结果后处理</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 应用场景 -->
+            <div class="section">
+                <h2 class="section-title">🏥 应用场景</h2>
+                <div class="mermaid">
+graph LR
+    A[用户输入] --> B{应用场景}
+    
+    B -->|智能诊断| C[鉴别诊断模块]
+    B -->|病历书写| D[病历生成模块]
+    B -->|管理决策| E[数据分析模块]
+    
+    C --> F[推理引擎]
+    D --> F
+    E --> F
+    
+    F --> G[知识增强]
+    G --> H[生成建议]
+    
+    H --> I[医生审核]
+    I --> J[最终决策]
+    
+    style A fill:#e1f5e1
+    style J fill:#e1f5e1
+    style F fill:#ffe1e1
+                </div>
+            </div>
+            
+            <!-- 配置参数 -->
+            <div class="section">
+                <h2 class="section-title">⚙️ 核心配置参数</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>推理配置</h3>
+                        <ul>
+                            <li>策略: chain_of_thought</li>
+                            <li>最大迭代: 5次</li>
+                            <li>超时时间: 60秒</li>
+                            <li>知识图谱: 启用</li>
+                            <li>循证知识: 启用</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>输出格式</h3>
+                        <ul>
+                            <li>answer: 最终答案</li>
+                            <li>confidence: 置信度</li>
+                            <li>reasoning_steps: 推理步骤</li>
+                            <li>timestamp: 时间戳</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>CDSS - 智能临床决策支持系统 | 基于大模型和医学知识图谱</p>
+            <p style="margin-top: 10px;">Generated by Agent Workflow Visualizer</p>
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
