@@ -1,0 +1,226 @@
+# 智能CDSS系统主配置文件
+
+# 系统基本配置
+system:
+  name: "Intelligent CDSS"
+  version: "1.0.0"
+  debug: false
+  timezone: "Asia/Shanghai"
+  language: "zh_CN"
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 5000
+  workers: 4
+  timeout: 120
+  ssl_enabled: false
+  ssl_cert: ""
+  ssl_key: ""
+
+# 数据库配置
+database:
+  # 数据库类型: postgresql, mysql, dm (达梦)
+  type: "postgresql"
+  host: "localhost"
+  port: 5432
+  database: "cdss_db"
+  username: "cdss_user"
+  password: "cdss_password"
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+
+# Redis缓存配置
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/cdss.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 10
+
+# 安全配置
+security:
+  secret_key: "your-secret-key-here"
+  token_expiry_hours: 24
+  password_salt: "your-password-salt"
+  allowed_hosts:
+    - "localhost"
+    - "127.0.0.1"
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5000"
+
+# 数据脱敏配置
+data_masking:
+  enabled: true
+  fields:
+    - "patient_name"
+    - "id_card"
+    - "phone"
+    - "address"
+  mask_method: "partial"  # partial, full, hash
+
+# 权限配置
+permission:
+  # 角色权限定义
+  roles:
+    doctor:
+      - "view_patient"
+      - "edit_record"
+      - "use_diagnosis"
+    nurse:
+      - "view_patient"
+      - "edit_nursing_record"
+    admin:
+      - "view_patient"
+      - "edit_record"
+      - "use_diagnosis"
+      - "manage_system"
+      - "view_analytics"
+    researcher:
+      - "view_anonymous_data"
+      - "export_data"
+
+# 系统集成配置
+integration:
+  his:
+    enabled: true
+    api_endpoint: "http://his.hospital.com/api"
+    username: ""
+    password: ""
+    timeout: 30
+  
+  emr:
+    enabled: true
+    api_endpoint: "http://emr.hospital.com/api"
+    username: ""
+    password: ""
+    timeout: 30
+  
+  lis:
+    enabled: true
+    api_endpoint: "http://lis.hospital.com/api"
+    username: ""
+    password: ""
+    timeout: 30
+  
+  pacs:
+    enabled: true
+    api_endpoint: "http://pacs.hospital.com/api"
+    username: ""
+    password: ""
+    timeout: 30
+
+# 病历生成配置
+medical_record:
+  # 支持的病历类型
+  record_types:
+    - "admission"      # 入院记录
+    - "progress"       # 病程记录
+    - "surgery"        # 手术记录
+    - "discharge"      # 出院小结
+    - "consultation"   # 会诊记录
+    - "operative"      # 术前小结
+    - "anesthesia"     # 麻醉记录
+    - "icu"           # ICU记录
+    - "nursing"       # 护理记录
+    - "transfer"      # 转科记录
+  
+  # 生成参数
+  generation:
+    max_length: 2000
+    temperature: 0.7
+    top_p: 0.9
+    enable_traceability: true
+    confidence_threshold: 0.8
+
+# 临床诊断配置
+clinical_diagnosis:
+  # 鉴别诊断配置
+  differential:
+    max_diagnoses: 10
+    confidence_threshold: 0.6
+    include_rare_diseases: true
+  
+  # 重症评分配置
+  severity_scores:
+    - "SOFA"
+    - "MEWS"
+    - "APACHE_II"
+    - "SAPS_II"
+    - "APACHE_III"
+  
+  # 预警配置
+  alert:
+    critical_value_enabled: true
+    complication_enabled: true
+    infection_enabled: true
+    alert_threshold: 0.8
+
+# 管理驾驶舱配置
+management:
+  # 数据统计维度
+  dimensions:
+    - "department"
+    - "doctor"
+    - "time"
+    - "diagnosis"
+    - "procedure"
+  
+  # 刷新频率（秒）
+  refresh_interval: 300
+  
+  # 数据保留期限（天）
+  data_retention_days: 365
+
+# 国产化适配配置
+localization:
+  # 是否启用国产化模式
+  enabled: false
+  
+  # 算力平台
+  computing_platform: "ascend"  # ascend, kunpeng
+  
+  # 操作系统
+  os: "kylin"  # kylin, uos
+  
+  # 数据库
+  database: "dm"  # dm (达梦), kingbase (金仓)
+
+# 性能配置
+performance:
+  # 缓存策略
+  cache:
+    enabled: true
+    ttl: 3600  # 秒
+    max_entries: 10000
+  
+  # 并发配置
+  concurrency:
+    max_workers: 10
+    queue_size: 100
+  
+  # 批处理配置
+  batch:
+    enabled: true
+    batch_size: 100
+    timeout: 60
+
+# 审计配置
+audit:
+  enabled: true
+  log_all_operations: true
+  sensitive_operations:
+    - "delete_patient"
+    - "modify_diagnosis"
+    - "export_data"
+    - "change_permission"

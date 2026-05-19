@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能CDSS - 临床决策支持系统 DEMO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-hospital"></i> 智能CDSS系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showPage('home')">
+                            <i class="bi bi-house-door"></i> 首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('diagnosis')">
+                            <i class="bi bi-stethoscope"></i> 智能诊断
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('medical-record')">
+                            <i class="bi bi-file-text"></i> 病历书写
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('management')">
+                            <i class="bi bi-graph-up"></i> 管理决策
+                        </a>
+                    </li>
+                </ul>
+                <span class="navbar-text text-light">
+                    <i class="bi bi-info-circle"></i> DEMO版本 - 仅供演示
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container-fluid mt-4">
+        <!-- 首页 -->
+        <div id="page-home" class="page-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="jumbotron bg-light p-5 rounded">
+                        <h1 class="display-4">智能临床决策支持系统</h1>
+                        <p class="lead">基于大模型的医疗机构智能解决方案</p>
+                        <hr class="my-4">
+                        <p>本系统参考徐医附院CDSS建设经验，集成智能诊断、病历书写、管理决策三大核心模块</p>
+                        <a class="btn btn-primary btn-lg" href="#" onclick="showPage('diagnosis')" role="button">
+                            开始体验 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card feature-card" onclick="showPage('diagnosis')">
+                        <div class="card-body text-center">
+                            <i class="bi bi-brain feature-icon text-primary"></i>
+                            <h5 class="card-title mt-3">智能诊断辅助</h5>
+                            <p class="card-text">智能鉴别诊断、模拟MDT会诊、重症评分、危急值预警</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card" onclick="showPage('medical-record')">
+                        <div class="card-body text-center">
+                            <i class="bi bi-journal-medical feature-icon text-success"></i>
+                            <h5 class="card-title mt-3">病历书写辅助</h5>
+                            <p class="card-text">自动生成入院记录、病程记录、手术记录等10余类文书</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card" onclick="showPage('management')">
+                        <div class="card-body text-center">
+                            <i class="bi bi-bar-chart-line feature-icon text-info"></i>
+                            <h5 class="card-title mt-3">管理决策支持</h5>
+                            <p class="card-text">医疗质量监控、运营效率分析、管理驾驶舱</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 系统架构图 -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-diagram-3"></i> 系统架构</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <div class="architecture-layer layer-top">
+                                        <h6><i class="bi bi-app-indicator"></i> 智能应用层</h6>
+                                        <small>临床诊断、病历书写、管理决策</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="architecture-layer layer-middle">
+                                        <h6><i class="bi bi-cpu"></i> 知识引擎层</h6>
+                                        <small>大模型、知识图谱、推理引擎</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="architecture-layer layer-bottom">
+                                        <h6><i class="bi bi-database"></i> 数据治理层</h6>
+                                        <small>数据对接、清洗、脱敏、标准化</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 智能诊断页面 -->
+        <div id="page-diagnosis" class="page-content" style="display:none;">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-person-circle"></i> 患者信息</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="patient-form">
+                                <div class="mb-3">
+                                    <label class="form-label">患者ID</label>
+                                    <input type="text" class="form-control" id="patient-id" value="DEMO001">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">年龄</label>
+                                    <input type="number" class="form-control" id="patient-age" value="65">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">性别</label>
+                                    <select class="form-control" id="patient-gender">
+                                        <option>男</option>
+                                        <option>女</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">主诉</label>
+                                    <textarea class="form-control" id="patient-chief-complaint" rows="3">反复胸闷、气促3年，加重伴下肢水肿1周</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">现病史</label>
+                                    <textarea class="form-control" id="patient-history" rows="4">患者3年前无明显诱因出现活动后胸闷、气促，休息后缓解。1周前症状加重，平地步行100米即感不适，夜间不能平卧，伴双下肢水肿。</textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">生命体征</label>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <input type="text" class="form-control mb-2" id="vital-bp" placeholder="血压: 150/95 mmHg">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" class="form-control mb-2" id="vital-hr" placeholder="心率: 92 bpm">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" class="form-control mb-2" id="vital-rr" placeholder="呼吸: 22 次/分">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="text" class="form-control mb-2" id="vital-temp" placeholder="体温: 36.8 ℃">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100" onclick="analyzeDiagnosis()">
+                                    <i class="bi bi-search"></i> 开始智能分析
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 快速加载演示数据 -->
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="bi bi-play-circle"></i> 快速演示</h6>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-outline-primary btn-sm mb-2 w-100" onclick="loadDemoData('cardiac')">
+                                心血管疾病Demo
+                            </button>
+                            <button class="btn btn-outline-success btn-sm mb-2 w-100" onclick="loadDemoData('respiratory')">
+                                呼吸系统疾病Demo
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm w-100" onclick="loadDemoData('critical')">
+                                危重症患者Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <!-- 分析结果标签页 -->
+                    <ul class="nav nav-tabs" id="diagnosisTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="differential-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#differential" type="button" role="tab">
+                                鉴别诊断
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="severity-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#severity" type="button" role="tab">
+                                重症评分
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="mdt-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#mdt" type="button" role="tab">
+                                模拟MDT
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="treatment-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#treatment" type="button" role="tab">
+                                治疗方案
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mt-3">
+                        <!-- 鉴别诊断 -->
+                        <div class="tab-pane fade show active" id="differential" role="tabpanel">
+                            <div class="card">
+                                <div class="card-body" id="differential-result">
+                                    <div class="text-center text-muted">
+                                        <i class="bi bi-arrow-left-circle" style="font-size: 3rem;"></i>
+                                        <p class="mt-2">请在左侧输入患者信息并点击"开始智能分析"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 重症评分 -->
+                        <div class="tab-pane fade" id="severity" role="tabpanel">
+                            <div class="card">
+                                <div class="card-body" id="severity-result">
+                                    <div class="text-center text-muted">
+                                        <i class="bi bi-clipboard2-pulse" style="font-size: 3rem;"></i>
+                                        <p class="mt-2">等待分析结果...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 模拟MDT -->
+                        <div class="tab-pane fade" id="mdt" role="tabpanel">
+                            <div class="card">
+                                <div class="card-body" id="mdt-result">
+                                    <div class="text-center text-muted">
+                                        <i class="bi bi-people" style="font-size: 3rem;"></i>
+                                        <p class="mt-2">等待多学科会诊分析...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 治疗方案 -->
+                        <div class="tab-pane fade" id="treatment" role="tabpanel">
+                            <div class="card">
+                                <div class="card-body" id="treatment-result">
+                                    <div class="text-center text-muted">
+                                        <i class="bi bi-prescription2" style="font-size: 3rem;"></i>
+                                        <p class="mt-2">等待治疗方案推荐...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 危急值预警 -->
+                    <div class="alert alert-danger mt-3" id="critical-alert" style="display:none;">
+                        <h6><i class="bi bi-exclamation-triangle-fill"></i> 危急值预警</h6>
+                        <div id="critical-values"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 病历书写页面 -->
+        <div id="page-medical-record" class="page-content" style="display:none;">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-file-earmark-text"></i> 文书类型</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action active" 
+                                   onclick="generateRecord('admission')">
+                                    入院记录
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" 
+                                   onclick="generateRecord('course')">
+                                    病程记录
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" 
+                                   onclick="generateRecord('discharge')">
+                                    出院记录
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" 
+                                   onclick="generateRecord('surgery')">
+                                    手术记录
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" 
+                                   onclick="generateRecord('consultation')">
+                                    会诊记录
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action" 
+                                   onclick="generateRecord('death')">
+                                    死亡记录
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" id="record-title">入院记录</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="record-content">
+                                <div class="text-center text-muted">
+                                    <i class="bi bi-file-text" style="font-size: 3rem;"></i>
+                                    <p class="mt-2">请从左侧选择要生成的文书类型</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-primary" onclick="downloadRecord()">
+                                    <i class="bi bi-download"></i> 下载文书
+                                </button>
+                                <button class="btn btn-secondary" onclick="printRecord()">
+                                    <i class="bi bi-printer"></i> 打印
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 管理决策页面 -->
+        <div id="page-management" class="page-content" style="display:none;">
+            <div class="row">
+                <div class="col-12">
+                    <h4><i class="bi bi-bar-chart"></i> 医疗管理驾驶舱</h4>
+                    <p class="text-muted">基于大模型的数据分析与决策支持</p>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6>今日门诊量</h6>
+                                    <h3>328</h3>
+                                </div>
+                                <i class="bi bi-people-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6>在院患者</h6>
+                                    <h3>156</h3>
+                                </div>
+                                <i class="bi bi-hospital-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6>危急值预警</h6>
+                                    <h3>12</h3>
+                                </div>
+                                <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6>ICU占用率</h6>
+                                    <h3>85%</h3>
+                                </div>
+                                <i class="bi bi-heart-pulse-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">病种分布统计</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="disease-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">医疗资源使用率</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="resource-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="bi bi-robot"></i> AI管理建议</h6>
+                        </div>
+                        <div class="card-body">
+                            <div id="ai-suggestions">
+                                <div class="alert alert-info">
+                                    <h6><i class="bi bi-lightbulb"></i> 建议1: 优化ICU床位配置</h6>
+                                    <p class="mb-0">当前ICU占用率达85%，建议启动应急预案，协调转诊或增加临时床位。</p>
+                                </div>
+                                <div class="alert alert-warning mt-2">
+                                    <h6><i class="bi bi-lightbulb"></i> 建议2: 关注心血管疾病高发</h6>
+                                    <p class="mb-0">本周心血管疾病入院率上升15%，建议加强相关专科资源配置。</p>
+                                </div>
+                                <div class="alert alert-success mt-2">
+                                    <h6><i class="bi bi-lightbulb"></i> 建议3: 门诊流程优化</h6>
+                                    <p class="mb-0">上午高峰时段等待时间超时，建议增加接诊医生或优化分诊流程。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-light mt-5 py-3">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 text-center text-muted">
+                    <small>智能CDSS系统 DEMO版本 | 基于大模型的临床决策支持系统 | 仅供演示使用</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 加载动画 -->
+    <div id="loading-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-4">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">加载中...</span>
+                    </div>
+                    <p class="mt-2 mb-0">AI正在分析中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

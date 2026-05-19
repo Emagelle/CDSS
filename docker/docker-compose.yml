@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # Web应用服务
+  web:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    container_name: cdss-web
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - ENV=production
+      - DATABASE_URL=postgresql://cdss_user:cdss_password@db:5432/cdss_db
+      - REDIS_URL=redis://redis:6379/0
+      - LLM_PROVIDER=openai
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ../logs:/app/logs
+      - ../data:/app/data
+    depends_on:
+      - db
+      - redis
+    networks:
+      - cdss-network
+  
+  # PostgreSQL数据库服务
+  db:
+    image: postgres:15-alpine
+    container_name: cdss-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=cdss_user
+      - POSTGRES_PASSWORD=cdss_password
+      - POSTGRES_DB=cdss_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cdss-network
+  
+  # Redis缓存服务
+  redis:
+    image: redis:7-alpine
+    container_name: cdss-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cdss-network
+  
+  # Nginx反向代理（可选）
+  nginx:
+    image: nginx:alpine
+    container_name: cdss-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../logs/nginx:/var/log/nginx
+    depends_on:
+      - web
+    networks:
+      - cdss-network
+    profiles:
+      - with-nginx
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  cdss-network:
+    driver: bridge

@@ -1,0 +1,237 @@
+# 大模型配置文## 大模型供应商配置
+llm:
+  # 供应商选择: openai, hunyuan, local, ascend (华为昇腾)
+  provider: "openai"
+  
+  # 模型配置
+  models:
+    # OpenAI模型
+    openai:
+      api_key: "your-openai-api-key"
+      api_base: "https://api.openai.com/v1"
+      models:
+        - name: "gpt-4"
+          enabled: true
+          priority: 1
+          max_tokens: 8192
+          temperature: 0.7
+        
+        - name: "gpt-3.5-turbo"
+          enabled: true
+          priority: 2
+          max_tokens: 4096
+          temperature: 0.7
+    
+    # 腾讯混元模型
+    hunyuan:
+      api_key: "your-hunyuan-api-key"
+      api_base: "https://api.hunyuan.cloud.tencent.com/hyllm"
+      models:
+        - name: "hunyuan-pro"
+          enabled: true
+          priority: 1
+          max_tokens: 8192
+          temperature: 0.7
+    
+    # 本地模型
+    local:
+      model_path: "/path/to/local/model"
+      models:
+        - name: "llama-2-7b"
+          enabled: true
+          priority: 1
+          max_tokens: 4096
+          temperature: 0.7
+        
+        - name: "chatglm-6b"
+          enabled: true
+          priority: 2
+          max_tokens: 4096
+          temperature: 0.7
+    
+    # 华为昇腾模型
+    ascend:
+      npu_device: "0"
+      models:
+        - name: "pan_sheng"
+          enabled: true
+          priority: 1
+          max_tokens: 8192
+          temperature: 0.7
+
+# 推理引擎配置
+reasoning:
+  # 推理策略
+  strategy: "chain_of_thought"  # direct, chain_of_thought, tree_of_thought
+  
+  # 最大推理轮次
+  max_iterations: 5
+  
+  # 推理超时（秒）
+  timeout: 60
+  
+  # 是否启用知识图谱增强
+  knowledge_graph_enabled: true
+  
+  # 是否启用循证医学知识库
+  evidence_knowledge_enabled: true
+
+# 知识库配置
+knowledge_base:
+  # 循证医学知识库
+  evidence:
+    # 知识库路径
+    path: "data/knowledge_base/evidence/"
+    
+    # 更新频率（天）
+    update_interval: 7
+    
+    # 数据源
+    sources:
+      - name: "UpToDate"
+        url: "https://www.uptodate.com"
+        enabled: false
+      
+      - name: "PubMed"
+        url: "https://pubmed.ncbi.nlm.nih.gov"
+        enabled: true
+        api_key: "your-pubmed-api-key"
+      
+      - name: "Cochrane"
+        url: "https://www.cochranelibrary.com"
+        enabled: true
+  
+  # 医学知识图谱
+  knowledge_graph:
+    # 图谱路径
+    path: "data/knowledge_base/graph/"
+    
+    # 实体类型
+    entity_types:
+      - "疾病"
+      - "症状"
+      - "药物"
+      - "检查"
+      - "手术"
+      - "解剖部位"
+    
+    # 关系类型
+    relation_types:
+      - "引起"
+      - "治疗"
+      - "检查"
+      - "并发"
+      - "禁忌"
+
+# 向量数据库配置
+vector_db:
+  # 向量数据库类型: chroma, faiss, milvus
+  type: "chroma"
+  
+  # Chroma配置
+  chroma:
+    persist_directory: "data/vector_db/chroma/"
+    collection_name: "medical_knowledge"
+    embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  
+  # FAISS配置
+  faiss:
+    index_path: "data/vector_db/faiss/index.bin"
+    dimension: 384
+    index_type: "IVF"  # Flat, IVF, HNSW
+  
+  # Milvus配置
+  milvus:
+    host: "localhost"
+    port: 19530
+    collection_name: "medical_knowledge"
+    dimension: 384
+
+# Prompt模板配置
+prompts:
+  # 鉴别诊断Prompt
+  differential_diagnosis: |
+    你是一位经验丰富的临床医生。请根据以下患者信息，提供鉴别诊断建议：
+    
+    患者信息：
+    - 年龄：{age}
+    - 性别：{gender}
+    - 主诉：{chief_complaint}
+    - 症状：{symptoms}
+    - 体征：{vital_signs}
+    - 检查结果：{lab_results}
+    
+    请提供：
+    1. 可能的诊断（按可能性排序）
+    2. 每个诊断的支持证据
+    3. 建议的进一步检查
+    4. 初步治疗方案
+  
+  # 病历生成Prompt
+  medical_record_generation: |
+    你是一位专业的医学文书撰写人员。请根据以下患者信息，生成{record_type}：
+    
+    患者基本信息：
+    {patient_info}
+    
+    诊疗信息：
+    {clinical_info}
+    
+    请生成规范、完整、符合医学规范的{record_type}，确保所有医学术语准确，
+    逻辑清晰，内容完整。
+  
+  # 治疗方案推荐Prompt
+  treatment_recommendation: |
+    你是一位临床专家。请根据以下患者信息，提供个性化治疗方案建议：
+    
+    诊断：{diagnosis}
+    患者特征：{patient_characteristics}
+    过敏史：{allergies}
+    合并症：{comorbidities}
+    
+    请提供：
+    1. 推荐治疗方案
+    2. 药物选择和建议剂量
+    3. 注意事项
+    4. 预期疗效
+    5. 可能的不良反应
+
+# 模型性能监控
+monitoring:
+  enabled: true
+  
+  # 监控指标
+  metrics:
+    - "response_time"
+    - "token_usage"
+    - "cost"
+    - "accuracy"
+    - "user_feedback"
+  
+  # 告警阈值
+  alerts:
+    response_time_threshold: 5000  # 毫秒
+    error_rate_threshold: 0.05      # 5%
+    cost_threshold: 100            # 美元/天
+
+# 模型安全配置
+safety:
+  # 内容过滤
+  content_filter:
+    enabled: true
+    sensitive_topics:
+      - "自杀"
+      - "暴力"
+      - "毒品"
+      - "非法药物"
+  
+  # 输出验证
+  output_validation:
+    enabled: true
+    max_length: 10000
+    check_medical_terms: true
+  
+  # 人工审核
+  human_review:
+    enabled: true
+    review_threshold: 0.7  # 置信度低于此值时需要人工审核

@@ -1,0 +1,101 @@
+# 数据库配置文件
+
+# PostgreSQL配置
+postgresql:
+  host: "localhost"
+  port: 5432
+  database: "cdss_db"
+  username: "cdss_user"
+  password: "cdss_password"
+  
+  # 连接池配置
+  pool:
+    size: 10
+    max_overflow: 20
+    timeout: 30
+    recycle: 3600
+  
+  # SSL配置
+  ssl:
+    enabled: false
+    cert: ""
+    key: ""
+    rootcert: ""
+
+# MySQL配置
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "cdss_db"
+  username: "cdss_user"
+  password: "cdss_password"
+  charset: "utf8mb4"
+  
+  # 连接池配置
+  pool:
+    size: 10
+    max_overflow: 20
+    timeout: 30
+    recycle: 3600
+
+# 达梦数据库配置（国产化支持）
+dm:
+  host: "localhost"
+  port: 5236
+  database: "cdss_db"
+  username: "cdss_user"
+  password: "cdss_password"
+  
+  # 连接池配置
+  pool:
+    size: 10
+    max_overflow: 20
+    timeout: 30
+
+# 数据库迁移配置
+migration:
+  # 迁移脚本路径
+  script_path: "scripts/migrations"
+  
+  # 迁移历史表
+  version_table: "alembic_version"
+  
+  # 自动迁移
+  auto_migrate: false
+
+# 数据库备份配置
+backup:
+  enabled: true
+  
+  # 备份路径
+  path: "backups/"
+  
+  # 备份频率: daily, weekly, monthly
+  frequency: "daily"
+  
+  # 备份时间（每天）
+  time: "02:00"
+  
+  # 保留天数
+  retention_days: 30
+  
+  # 压缩
+  compress: true
+
+# 数据库监控配置
+monitoring:
+  enabled: true
+  
+  # 监控指标
+  metrics:
+    - "connection_count"
+    - "query_count"
+    - "slow_queries"
+    - "disk_usage"
+    - "cache_hit_rate"
+  
+  # 慢查询阈值（毫秒）
+  slow_query_threshold: 1000
+  
+  # 监控间隔（秒）
+  interval: 60
